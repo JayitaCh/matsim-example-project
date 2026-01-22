@@ -18,11 +18,16 @@
  * *********************************************************************** */
 package org.matsim.project;
 
+import java.util.Arrays;
+import java.util.Set;
+
 import org.matsim.api.core.v01.Scenario;
+import org.matsim.api.core.v01.network.Link;
 import org.matsim.core.config.Config;
 import org.matsim.core.config.ConfigUtils;
 import org.matsim.core.controler.Controler;
 import org.matsim.core.controler.OutputDirectoryHierarchy.OverwriteFileSetting;
+import org.matsim.core.network.NetworkUtils;
 import org.matsim.core.scenario.ScenarioUtils;
 
 /**
@@ -35,18 +40,22 @@ public class RunMatsim{
 
 		Config config;
 		if ( args==null || args.length==0 || args[0]==null ){
-			config = ConfigUtils.loadConfig( "scenarios/equil/config.xml" );
+			config = ConfigUtils.loadConfig( "scenarios/equil/multi_config.xml" ); // Running with a specific mode specified config file
 		} else {
 			config = ConfigUtils.loadConfig( args );
 		}
 
 		config.controller().setOverwriteFileSetting( OverwriteFileSetting.deleteDirectoryIfExists );
-
+		
+		
 		// possibly modify config here
 
 		// ---
 		
 		Scenario scenario = ScenarioUtils.loadScenario(config) ;
+		// for ( Link link : scenario.getNetwork().getLinks().values()) {
+		// 	link.setAllowedModes(Set.of("car","bike"));
+		// }
 
 		// possibly modify scenario here
 		
